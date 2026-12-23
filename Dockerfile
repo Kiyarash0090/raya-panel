@@ -25,7 +25,6 @@ COPY --from=builder /app/server ./server
 COPY --from=builder /app/src/types.ts ./src/types.ts
 
 RUN mkdir -p /data/backups
-VOLUME ["/data"]
 
 EXPOSE 3000
 
