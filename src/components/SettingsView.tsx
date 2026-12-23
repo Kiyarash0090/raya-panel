@@ -34,8 +34,8 @@ export function SettingsView({
   const [newUsername, setNewUsername] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [newRole, setNewRole] = useState<AdminRole>('reseller');
-  const [newQuota, setNewQuota] = useState('500');
-  const [newMaxUsers, setNewMaxUsers] = useState('50');
+  const [newQuota, setNewQuota] = useState('');
+  const [newMaxUsers, setNewMaxUsers] = useState('');
   const [creatingAdmin, setCreatingAdmin] = useState(false);
 
   const handleSaveSettings = async (e: FormEvent) => {
@@ -252,7 +252,7 @@ export function SettingsView({
                 disabled={!isSuper}
                 value={form.telegramChatId}
                 onChange={(e) => setForm({ ...form, telegramChatId: e.target.value })}
-                placeholder="123456789"
+                placeholder=""
                 className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 disabled:opacity-60"
               />
               <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -273,7 +273,7 @@ export function SettingsView({
                 disabled={!isSuper}
                 value={ipText}
                 onChange={(e) => setIpText(e.target.value)}
-                placeholder="203.0.113.10, 198.51.100.5"
+                placeholder=""
                 className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 disabled:opacity-60"
               />
             </div>
@@ -421,7 +421,7 @@ export function SettingsView({
                 dir="ltr"
                 value={newUsername}
                 onChange={(e) => setNewUsername(e.target.value)}
-                placeholder="reseller_01"
+                placeholder=""
                 className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
               />
             </div>

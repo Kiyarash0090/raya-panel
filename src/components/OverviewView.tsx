@@ -168,61 +168,67 @@ export function OverviewView({
             </div>
           </div>
 
-          <div className="h-[270px] w-full" dir="ltr">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="downGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.28} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.02} />
-                  </linearGradient>
-                  <linearGradient id="upGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.02} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
-                <XAxis
-                  dataKey="label"
-                  tick={{ fill: tickColor, fontSize: 11 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={{ fill: tickColor, fontSize: 11 }}
-                  axisLine={false}
-                  tickLine={false}
-                  unit="G"
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: tooltipBg,
-                    borderColor: tooltipBorder,
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                    color: dark ? '#f1f5f9' : '#0f172a',
-                  }}
-                  formatter={(value, name) => [
-                    `${value ?? 0} GB`,
-                    name === 'downloadGB' ? 'دانلود' : 'آپلود',
-                  ]}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="downloadGB"
-                  stroke="#2563eb"
-                  strokeWidth={2}
-                  fill="url(#downGrad)"
-                />
-                <Area
-                  type="monotone"
-                  dataKey="uploadGB"
-                  stroke="#10b981"
-                  strokeWidth={2}
-                  fill="url(#upGrad)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+          <div className="h-[270px] w-full flex items-center justify-center" dir="ltr">
+            {chartData.length === 0 ? (
+              <p className="text-xs text-slate-500 dark:text-slate-400" dir="rtl">
+                هنوز داده ترافیکی ثبت نشده است.
+              </p>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="downGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#2563eb" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#2563eb" stopOpacity={0.02} />
+                    </linearGradient>
+                    <linearGradient id="upGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="#10b981" stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
+                  <XAxis
+                    dataKey="label"
+                    tick={{ fill: tickColor, fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tick={{ fill: tickColor, fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                    unit="G"
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: tooltipBg,
+                      borderColor: tooltipBorder,
+                      borderRadius: '8px',
+                      fontSize: '12px',
+                      color: dark ? '#f1f5f9' : '#0f172a',
+                    }}
+                    formatter={(value, name) => [
+                      `${value ?? 0} GB`,
+                      name === 'downloadGB' ? 'دانلود' : 'آپلود',
+                    ]}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="downloadGB"
+                    stroke="#2563eb"
+                    strokeWidth={2}
+                    fill="url(#downGrad)"
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="uploadGB"
+                    stroke="#10b981"
+                    strokeWidth={2}
+                    fill="url(#upGrad)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            )}
           </div>
         </div>
 
@@ -242,7 +248,11 @@ export function OverviewView({
           </div>
 
           <div className="divide-y divide-slate-200 dark:divide-slate-800 flex-1">
-            {nodes.map((node) => {
+            {nodes.length === 0 ? (
+              <div className="h-full min-h-[160px] flex items-center justify-center text-xs text-slate-500 dark:text-slate-400">
+                هیچ نودی ثبت نشده است.
+              </div>
+            ) : nodes.map((node) => {
               const statusLabel =
                 node.status === 'online'
                   ? 'آنلاین'
@@ -322,7 +332,13 @@ export function OverviewView({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
-              {logs.slice(0, 6).map((log) => {
+              {logs.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
+                    هنوز رویدادی ثبت نشده است.
+                  </td>
+                </tr>
+              ) : logs.slice(0, 6).map((log) => {
                 const levelText =
                   log.level === 'error'
                     ? 'text-red-600 dark:text-red-400'

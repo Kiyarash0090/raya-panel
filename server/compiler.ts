@@ -15,7 +15,7 @@ export function buildXrayConfig(
   const compiledInbounds: Record<string, unknown>[] = [
     {
       listen: '127.0.0.1',
-      port: settings.xrayApiPort || 62789,
+      port: settings.xrayApiPort || 0,
       protocol: 'dokodemo-door',
       settings: { address: '127.0.0.1' },
       tag: 'api',
@@ -52,7 +52,7 @@ export function buildXrayConfig(
       };
     } else if (ib.protocol === 'shadowsocks') {
       ibSettings = {
-        method: ib.streamSettings.ssMethod || '2022-blake3-aes-128-gcm',
+        method: ib.streamSettings.ssMethod || '',
         password: ib.streamSettings.ssServerPassword || '',
         network: 'tcp,udp',
         clients: ibClients.map((c) => ({
@@ -69,22 +69,22 @@ export function buildXrayConfig(
 
     if (ib.network === 'ws') {
       streamSettings.wsSettings = {
-        path: ib.streamSettings.wsPath || '/ws',
+        path: ib.streamSettings.wsPath || '/',
         headers: ib.streamSettings.wsHost ? { Host: ib.streamSettings.wsHost } : {},
       };
     } else if (ib.network === 'grpc') {
       streamSettings.grpcSettings = {
-        serviceName: ib.streamSettings.grpcServiceName || 'raya-grpc',
+        serviceName: ib.streamSettings.grpcServiceName || '',
         multiMode: true,
       };
     } else if (ib.network === 'xhttp') {
       streamSettings.xhttpSettings = {
-        path: ib.streamSettings.xhttpPath || '/xhttp',
+        path: ib.streamSettings.xhttpPath || '/',
         mode: ib.streamSettings.xhttpMode || 'auto',
       };
     } else if (ib.network === 'httpupgrade') {
       streamSettings.httpupgradeSettings = {
-        path: ib.streamSettings.wsPath || '/upgrade',
+        path: ib.streamSettings.wsPath || '/',
         host: ib.streamSettings.wsHost || '',
       };
     }
@@ -198,7 +198,7 @@ export function buildSingBoxConfig(
         password: c.password,
       }));
     } else if (ib.protocol === 'shadowsocks') {
-      base.method = ib.streamSettings.ssMethod || '2022-blake3-aes-128-gcm';
+      base.method = ib.streamSettings.ssMethod || '';
       base.password = ib.streamSettings.ssServerPassword || '';
       base.users = ibClients.map((c) => ({
         name: c.email,
@@ -209,25 +209,25 @@ export function buildSingBoxConfig(
     if (ib.network === 'ws') {
       base.transport = {
         type: 'ws',
-        path: ib.streamSettings.wsPath || '/ws',
+        path: ib.streamSettings.wsPath || '/',
         headers: ib.streamSettings.wsHost ? { Host: ib.streamSettings.wsHost } : {},
       };
     } else if (ib.network === 'grpc') {
       base.transport = {
         type: 'grpc',
-        service_name: ib.streamSettings.grpcServiceName || 'raya-grpc',
+        service_name: ib.streamSettings.grpcServiceName || '',
       };
     }
 
     if (ib.security === 'reality' && ib.streamSettings.reality) {
-      const [server, portStr] = ib.streamSettings.reality.dest.split(':');
+      const [server, portStr] = (ib.streamSettings.reality.dest || '').split(':');
       base.tls = {
         enabled: true,
-        server_name: ib.streamSettings.reality.serverNames[0] || server,
+        server_name: ib.streamSettings.reality.serverNames[0] || server || '',
         reality: {
           enabled: true,
           handshake: {
-            server: server || 'www.microsoft.com',
+            server: server || '',
             server_port: Number(portStr) || 443,
           },
           private_key: ib.streamSettings.reality.privateKey,
@@ -251,7 +251,7 @@ export function buildSingBoxConfig(
     log: { level: 'warn', timestamp: true },
     experimental: {
       clash_api: {
-        external_controller: `127.0.0.1:${settings.xrayApiPort || 62789}`,
+        external_controller: `127.0.0.1:${settings.xrayApiPort || 0}`,
       },
     },
     inbounds: compiled,
@@ -415,7 +415,7 @@ export function validateCoreConfig(
 }
 
 export function buildClientShareUri(inbound: Inbound, client: InboundClient): string {
-  const host = inbound.address || 'edge.raya.example';
+  const host = inbound.address || '';
   const remark = encodeURIComponent(`${inbound.remark}-${client.email}`);
 
   if (inbound.protocol === 'vless') {
@@ -429,7 +429,7 @@ export function buildClientShareUri(inbound: Inbound, client: InboundClient): st
       const r = inbound.streamSettings.reality;
       params.set('pbk', r.publicKey);
       params.set('fp', r.fingerprint || 'chrome');
-      params.set('sni', r.serverNames[0] || 'www.microsoft.com');
+      params.set('sni', r.serverNames[0] || '');
       params.set('sid', r.shortIds[0] || '');
       params.set('spx', r.spiderX || '/');
     } else if (inbound.security === 'tls' && inbound.streamSettings.tls) {
@@ -439,13 +439,13 @@ export function buildClientShareUri(inbound: Inbound, client: InboundClient): st
       if (t.alpn?.length) params.set('alpn', t.alpn.join(','));
     }
     if (inbound.network === 'ws') {
-      params.set('path', inbound.streamSettings.wsPath || '/ws');
+      params.set('path', inbound.streamSettings.wsPath || '/');
       if (inbound.streamSettings.wsHost) params.set('host', inbound.streamSettings.wsHost);
     } else if (inbound.network === 'grpc') {
-      params.set('serviceName', inbound.streamSettings.grpcServiceName || 'raya-grpc');
+      params.set('serviceName', inbound.streamSettings.grpcServiceName || '');
       params.set('mode', 'gun');
     } else if (inbound.network === 'xhttp') {
-      params.set('path', inbound.streamSettings.xhttpPath || '/xhttp');
+      params.set('path', inbound.streamSettings.xhttpPath || '/');
       params.set('mode', inbound.streamSettings.xhttpMode || 'auto');
     }
     return `vless://${client.uuid}@${host}:${inbound.port}?${params.toString()}#${remark}`;
@@ -483,15 +483,15 @@ export function buildClientShareUri(inbound: Inbound, client: InboundClient): st
       }
     }
     if (inbound.network === 'grpc') {
-      params.set('serviceName', inbound.streamSettings.grpcServiceName || 'raya-grpc');
+      params.set('serviceName', inbound.streamSettings.grpcServiceName || '');
     } else if (inbound.network === 'ws') {
-      params.set('path', inbound.streamSettings.wsPath || '/ws');
+      params.set('path', inbound.streamSettings.wsPath || '/');
     }
     return `trojan://${encodeURIComponent(client.password)}@${host}:${inbound.port}?${params.toString()}#${remark}`;
   }
 
   // Shadowsocks
-  const method = inbound.streamSettings.ssMethod || '2022-blake3-aes-128-gcm';
+  const method = inbound.streamSettings.ssMethod || '';
   const auth = `${method}:${inbound.streamSettings.ssServerPassword ? `${inbound.streamSettings.ssServerPassword}:` : ''}${client.password}`;
   return `ss://${Buffer.from(auth).toString('base64url')}@${host}:${inbound.port}#${remark}`;
 }
@@ -522,7 +522,7 @@ export function buildClashYaml(inbounds: Inbound[], client: InboundClient, subTi
       );
     } else {
       proxies.push(
-        `  - name: "${name}"\n    type: ss\n    server: ${ib.address}\n    port: ${ib.port}\n    cipher: ${ib.streamSettings.ssMethod || '2022-blake3-aes-128-gcm'}\n    password: "${client.password}"`
+        `  - name: "${name}"\n    type: ss\n    server: ${ib.address}\n    port: ${ib.port}\n    cipher: ${ib.streamSettings.ssMethod || ''}\n    password: "${client.password}"`
       );
     }
   }

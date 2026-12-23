@@ -50,10 +50,10 @@ export function ClientsView({
   // Create form state
   const [email, setEmail] = useState('');
   const [inboundId, setInboundId] = useState(inbounds[0]?.id || '');
-  const [totalGB, setTotalGB] = useState('50');
-  const [expiryDays, setExpiryDays] = useState('30');
-  const [limitIp, setLimitIp] = useState('2');
-  const [resetDays, setResetDays] = useState('30');
+  const [totalGB, setTotalGB] = useState('');
+  const [expiryDays, setExpiryDays] = useState('');
+  const [limitIp, setLimitIp] = useState('');
+  const [resetDays, setResetDays] = useState('');
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -404,7 +404,7 @@ export function ClientsView({
                   dir="ltr"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="reza.ahmadi"
+                  placeholder=""
                   className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                 />
               </div>
@@ -472,7 +472,7 @@ export function ClientsView({
                   type="text"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="مثلاً: سفارش شماره ۱۲۴"
+                  placeholder=""
                   className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                 />
               </div>

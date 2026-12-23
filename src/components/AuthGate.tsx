@@ -18,7 +18,7 @@ export function AuthGate({
   onToggleTheme,
   onAuthenticated,
 }: AuthGateProps) {
-  const [username, setUsername] = useState(needsSetup ? 'admin' : '');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [otpCode, setOtpCode] = useState('');

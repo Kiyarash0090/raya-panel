@@ -148,7 +148,13 @@ export function LogsBackupsView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
-                  {filteredLogs.map((l) => (
+                  {filteredLogs.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="py-12 text-center text-xs text-slate-500 dark:text-slate-400">
+                        هیچ گزارشی ثبت نشده است.
+                      </td>
+                    </tr>
+                  ) : filteredLogs.map((l) => (
                     <tr key={l.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                       <td
                         className={`py-3 px-5 text-xs font-medium whitespace-nowrap ${
@@ -310,7 +316,7 @@ export function LogsBackupsView({
             required
             value={importPayload}
             onChange={(e) => setImportPayload(e.target.value)}
-            placeholder={`vless://00000000-0000-4000-8000-000000000001@example.com:443#user_one\nیا آرایه JSON:\n[{"email": "ali.test", "totalGB": 50, "expiryDays": 30}]`}
+            placeholder=""
             className="w-full p-3.5 text-xs font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
           />
 

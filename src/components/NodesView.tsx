@@ -15,12 +15,12 @@ export function NodesView({ nodes, canManage, onRefresh, onNotify }: NodesViewPr
   const [showAdd, setShowAdd] = useState(false);
   const [syncingId, setSyncingId] = useState<string | null>(null);
   const [name, setName] = useState('');
-  const [location, setLocation] = useState('Helsinki, FI');
+  const [location, setLocation] = useState('');
   const [address, setAddress] = useState('');
-  const [apiPort, setApiPort] = useState('62050');
+  const [apiPort, setApiPort] = useState('');
   const [protocol, setProtocol] = useState<'grpc' | 'rest'>('grpc');
   const [coreType, setCoreType] = useState<CoreType>('xray');
-  const [wireguardTunnel, setWireguardTunnel] = useState(true);
+  const [wireguardTunnel, setWireguardTunnel] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const handleAdd = async (e: FormEvent) => {
@@ -38,7 +38,10 @@ export function NodesView({ nodes, canManage, onRefresh, onNotify }: NodesViewPr
       });
       setShowAdd(false);
       setName('');
+      setLocation('');
       setAddress('');
+      setApiPort('');
+      setWireguardTunnel(false);
       onNotify('نود جدید با اثر انگشت TLS Pin به ناوگان اضافه شد.');
       onRefresh();
     } catch (err) {
@@ -95,6 +98,16 @@ export function NodesView({ nodes, canManage, onRefresh, onNotify }: NodesViewPr
         )}
       </div>
 
+      {nodes.length === 0 ? (
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl py-16 px-6 text-center">
+          <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+            هیچ نودی ثبت نشده است.
+          </p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            برای مدیریت چندنودی، اولین VPS خود را اضافه کنید.
+          </p>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
         {nodes.map((node) => {
           const statusLabel =
@@ -200,22 +213,21 @@ export function NodesView({ nodes, canManage, onRefresh, onNotify }: NodesViewPr
                     <RefreshCw className={`w-3.5 h-3.5 ${syncingId === node.id ? 'animate-spin' : ''}`} />
                     <span>همگام‌سازی و تست سلامت</span>
                   </button>
-                  {nodes.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(node)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
-                      title="حذف نود"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(node)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                    title="حذف نود"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                 </div>
               )}
             </div>
           );
         })}
       </div>
+      )}
 
       {showAdd && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4">
@@ -245,7 +257,7 @@ export function NodesView({ nodes, canManage, onRefresh, onNotify }: NodesViewPr
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="نود هلسینکی (EU-FIN-03)"
+                    placeholder=""
                     className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                   />
                 </div>
@@ -274,7 +286,7 @@ export function NodesView({ nodes, canManage, onRefresh, onNotify }: NodesViewPr
                     dir="ltr"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder="fin03.raya-edge.example"
+                    placeholder=""
                     className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                   />
                 </div>

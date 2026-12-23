@@ -296,7 +296,7 @@ async function startServer() {
     const expireSec = client.expiryTime > 0 ? Math.floor(client.expiryTime / 1000) : 0;
     const titleB64 = Buffer.from(`${db.settings.subscriptionTitle} - ${client.email}`).toString('base64');
 
-    res.setHeader('Profile-Update-Interval', String(db.settings.profileUpdateInterval || 12));
+    res.setHeader('Profile-Update-Interval', String(db.settings.profileUpdateInterval || 0));
     res.setHeader('Profile-Title', `base64:${titleB64}`);
     res.setHeader(
       'Subscription-Userinfo',
@@ -589,12 +589,16 @@ async function startServer() {
     const network = String(body.network || 'tcp') as NetworkType;
     const security = String(body.security || 'reality') as SecurityType;
     const port = Number(body.port);
-    const address = String(body.address || 'edge.raya-edge.example').trim();
+    const address = String(body.address || '').trim();
     const listen = String(body.listen || '0.0.0.0').trim();
     const nodeId = String(body.nodeId || '').trim();
 
     if (!isSafeString(remark, 64)) {
       res.status(400).json({ error: 'نام ورودی (Remark) الزامی است.' });
+      return;
+    }
+    if (!isSafeString(address, 128)) {
+      res.status(400).json({ error: 'دامنه یا IP عمومی سرور الزامی است.' });
       return;
     }
     if (!VALID_PROTOCOLS.includes(protocol) || !VALID_NETWORKS.includes(network) || !VALID_SECURITIES.includes(security)) {
@@ -617,25 +621,25 @@ async function startServer() {
 
     const streamSettings: Inbound['streamSettings'] = {};
     if (network === 'ws' || network === 'httpupgrade') {
-      streamSettings.wsPath = String(body.wsPath || '/ws').trim();
+      streamSettings.wsPath = String(body.wsPath || '').trim();
       streamSettings.wsHost = String(body.wsHost || address).trim();
     } else if (network === 'grpc') {
-      streamSettings.grpcServiceName = String(body.grpcServiceName || 'raya-grpc').trim();
+      streamSettings.grpcServiceName = String(body.grpcServiceName || '').trim();
     } else if (network === 'xhttp') {
-      streamSettings.xhttpPath = String(body.xhttpPath || '/xhttp').trim();
+      streamSettings.xhttpPath = String(body.xhttpPath || '').trim();
       streamSettings.xhttpMode = (body.xhttpMode || 'auto') as 'auto' | 'packet-up' | 'stream-up' | 'stream-one';
     }
 
     if (protocol === 'shadowsocks') {
-      streamSettings.ssMethod = String(body.ssMethod || '2022-blake3-aes-128-gcm');
+      streamSettings.ssMethod = String(body.ssMethod || '');
       streamSettings.ssServerPassword = String(body.ssServerPassword || generateToken(16));
     }
 
     if (security === 'reality') {
       const generated = generateRealityKeyPair();
       streamSettings.reality = {
-        dest: String(body.realityDest || 'www.microsoft.com:443').trim(),
-        serverNames: String(body.realitySni || 'www.microsoft.com')
+        dest: String(body.realityDest || '').trim(),
+        serverNames: String(body.realitySni || '')
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean),
@@ -651,12 +655,12 @@ async function startServer() {
     } else if (security === 'tls') {
       streamSettings.tls = {
         serverName: String(body.tlsSni || address).trim(),
-        alpn: String(body.tlsAlpn || 'h2,http/1.1')
+        alpn: String(body.tlsAlpn || '')
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean),
-        certFile: String(body.tlsCertFile || '/etc/ssl/raya/fullchain.pem').trim(),
-        keyFile: String(body.tlsKeyFile || '/etc/ssl/raya/privkey.pem').trim(),
+        certFile: String(body.tlsCertFile || '').trim(),
+        keyFile: String(body.tlsKeyFile || '').trim(),
         fingerprint: (body.fingerprint || 'chrome') as 'chrome',
       };
     }
@@ -672,7 +676,7 @@ async function startServer() {
       network,
       security,
       streamSettings,
-      nodeId: nodeId || db.nodes[0]?.id || 'node-local-01',
+      nodeId: nodeId || db.nodes[0]?.id || '',
       sniffing: body.sniffing !== false,
       enabled: true,
       upBytes: 0,
@@ -778,7 +782,7 @@ async function startServer() {
       uuid: isSafeString(body.uuid, 64) ? body.uuid.trim() : generateUuid(),
       password: isSafeString(body.password, 64) ? body.password.trim() : generateToken(12),
       subId: `sub_${generateToken(8)}`,
-      flow: inbound.protocol === 'vless' && inbound.network === 'tcp' ? flow || 'xtls-rprx-vision' : '',
+      flow: inbound.protocol === 'vless' && inbound.network === 'tcp' ? flow : '',
       totalGB,
       upBytes: 0,
       downBytes: 0,
@@ -885,8 +889,8 @@ async function startServer() {
     const body = req.body || {};
     const name = String(body.name || '').trim();
     const address = String(body.address || '').trim();
-    const location = String(body.location || 'EU Edge').trim();
-    const apiPort = Number(body.apiPort || 62050);
+    const location = String(body.location || '').trim();
+    const apiPort = Number(body.apiPort);
     const coreType = (VALID_CORES.includes(body.coreType) ? body.coreType : 'xray') as CoreType;
     const protocol = body.protocol === 'rest' ? 'rest' : 'grpc';
 
@@ -911,17 +915,17 @@ async function startServer() {
       tlsPinned: true,
       certFingerprint: generateCertFingerprint(),
       coreType,
-      coreVersion: coreType === 'xray' ? '25.1.30' : '1.11.4',
-      status: 'online',
-      cpuPct: 12,
-      ramPct: 28,
-      diskPct: 19,
-      uptimeSec: 600,
-      rxRateBps: 8 * 1024 * 1024,
-      txRateBps: 11 * 1024 * 1024,
-      latencyMs: Math.round(35 + Math.random() * 55),
+      coreVersion: '',
+      status: 'offline',
+      cpuPct: 0,
+      ramPct: 0,
+      diskPct: 0,
+      uptimeSec: 0,
+      rxRateBps: 0,
+      txRateBps: 0,
+      latencyMs: 0,
       pendingEvents: 0,
-      lastSyncAt: Date.now(),
+      lastSyncAt: 0,
       enabled: true,
     };
     db.nodes.push(node);
@@ -940,7 +944,6 @@ async function startServer() {
     node.pendingEvents = 0;
     node.status = node.enabled ? 'online' : 'offline';
     node.lastSyncAt = Date.now();
-    node.latencyMs = node.id === 'node-local-01' ? 3 : Math.round(40 + Math.random() * 50);
     appendLog(db, req.auth!.username, 'همگام‌سازی نود', node.name, 'صف آمار تخلیه و سلامت گواهی TLS تایید شد.', 'info', 'node');
     saveDb(db);
     res.json(node);
@@ -963,10 +966,6 @@ async function startServer() {
 
   app.delete('/api/nodes/:id', requireAuth, requireRole(['super_admin']), (req: AuthedRequest, res) => {
     const db = loadDb();
-    if (db.nodes.length <= 1) {
-      res.status(400).json({ error: 'حداقل یک نود مرکزی باید فعال بماند.' });
-      return;
-    }
     const idx = db.nodes.findIndex((n) => n.id === req.params.id);
     if (idx === -1) {
       res.status(404).json({ error: 'نود یافت نشد.' });
@@ -1178,7 +1177,7 @@ async function startServer() {
         uuid: uuid && /^[0-9a-f-]{36}$/i.test(uuid) ? uuid : generateUuid(),
         password: generateToken(12),
         subId: `sub_${generateToken(8)}`,
-        flow: inbound.protocol === 'vless' && inbound.network === 'tcp' ? 'xtls-rprx-vision' : '',
+        flow: '',
         totalGB,
         upBytes: 0,
         downBytes: 0,

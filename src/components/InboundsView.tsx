@@ -44,19 +44,19 @@ export function InboundsView({
 
   const [remark, setRemark] = useState('');
   const [protocol, setProtocol] = useState<ProtocolType>('vless');
-  const [port, setPort] = useState('8444');
-  const [address, setAddress] = useState('fra01.raya-edge.example');
+  const [port, setPort] = useState('');
+  const [address, setAddress] = useState('');
   const [network, setNetwork] = useState<NetworkType>('tcp');
   const [security, setSecurity] = useState<SecurityType>('reality');
-  const [nodeId, setNodeId] = useState(nodes[0]?.id || '');
-  const [realityDest, setRealityDest] = useState('www.microsoft.com:443');
-  const [realitySni, setRealitySni] = useState('www.microsoft.com');
+  const [nodeId, setNodeId] = useState('');
+  const [realityDest, setRealityDest] = useState('');
+  const [realitySni, setRealitySni] = useState('');
   const [realityPrivateKey, setRealityPrivateKey] = useState('');
   const [realityPublicKey, setRealityPublicKey] = useState('');
   const [realityShortIds, setRealityShortIds] = useState('');
-  const [wsPath, setWsPath] = useState('/rayaws');
-  const [grpcServiceName, setGrpcServiceName] = useState('raya-grpc');
-  const [tlsSni, setTlsSni] = useState('edge.raya-edge.example');
+  const [wsPath, setWsPath] = useState('');
+  const [grpcServiceName, setGrpcServiceName] = useState('');
+  const [tlsSni, setTlsSni] = useState('');
 
   const handleGenerateKeys = async () => {
     setGeneratingKeys(true);
@@ -97,7 +97,16 @@ export function InboundsView({
       });
       setShowModal(false);
       setRemark('');
-      setPort(String(Number(port) + 1));
+      setPort('');
+      setAddress('');
+      setRealityDest('');
+      setRealitySni('');
+      setRealityPrivateKey('');
+      setRealityPublicKey('');
+      setRealityShortIds('');
+      setWsPath('');
+      setGrpcServiceName('');
+      setTlsSni('');
       onNotify('ورودی جدید با موفقیت ایجاد شد. برای اعمال، هسته را ریلود کنید.');
       onRefresh();
     } catch (err) {
@@ -189,7 +198,7 @@ export function InboundsView({
                 {inbounds.map((ib) => {
                   const ibClients = clients.filter((c) => c.inboundId === ib.id);
                   const activeCount = ibClients.filter((c) => c.enabled).length;
-                  const nodeName = nodes.find((n) => n.id === ib.nodeId)?.name || 'مرکزی';
+                  const nodeName = nodes.find((n) => n.id === ib.nodeId)?.name || '—';
                   return (
                     <tr key={ib.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
                       <td className="py-3.5 px-5">
@@ -309,7 +318,7 @@ export function InboundsView({
                     required
                     value={remark}
                     onChange={(e) => setRemark(e.target.value)}
-                    placeholder="VLESS-Reality-EU"
+                    placeholder=""
                     dir="ltr"
                     className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600/40"
                   />
@@ -323,6 +332,7 @@ export function InboundsView({
                     onChange={(e) => setNodeId(e.target.value)}
                     className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                   >
+                    <option value="">بدون نود</option>
                     {nodes.map((n) => (
                       <option key={n.id} value={n.id}>
                         {n.name}
