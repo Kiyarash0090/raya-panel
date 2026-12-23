@@ -1,0 +1,6 @@
+{
+  "name": "رایا پنل — مدیریت پروکسی و تانل",
+  "description": "کنترل‌پلین فارسی مدیریت کاربران، ورودی‌های Xray-core و sing-box، لینک اشتراک، نودهای چندگانه، بکاپ رمزنگاری‌شده و امنیت مشابه 3x-ui و مرزبان.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
