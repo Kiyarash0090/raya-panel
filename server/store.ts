@@ -452,7 +452,7 @@ function buildSeedDatabase(): PanelDatabase {
     backupIntervalHours: 24,
     backupTarget: 'local',
     lastBackupAt: now - 6 * 60 * 60 * 1000,
-    panelPort: 2053,
+    panelPort: 3000,
     ipAllowlist: [],
     rateLimitPerMin: 30,
     labTrafficSimulation: true,

@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "admins": [
+    {
+      "id": "adm-pthmVbqW",
+      "username": "admin",
+      "passwordHash": "ad3001f75fa52372d90d4d6210263b597b838116e5437474c24200cced78a19cd7e5a36241db4b95f372404aa224797335034201f46088dee877ce8851780f98",
+      "salt": "a0ec3101fad6a14d7a99916ce7c44841",
+      "role": "super_admin",
+      "quotaGB": 0,
+      "maxUsers": 0,
+      "enabled": true,
+      "twoFactorEnabled": false,
+      "createdAt": 1798019252549
+    }
+  ],
+  "inbounds": [
+    {
+      "id": "ib-vless-reality-443",
+      "tag": "vless-reality-443",
+      "remark": "VLESS-Reality-DE",
+      "protocol": "vless",
+      "port": 443,
+      "listen": "0.0.0.0",
+      "address": "fra01.raya-edge.example",
+      "network": "tcp",
+      "security": "reality",
+      "streamSettings": {
+        "reality": {
+          "dest": "www.microsoft.com:443",
+          "serverNames": [
+            "www.microsoft.com",
+            "addons.mozilla.org"
+          ],
+          "privateKey": "CKP9FtLmr2KA4TBffUHAmT-mDwx1TjjxEtLRBZQjT20",
+          "publicKey": "Lz_OqeiGVHJWdaRBkmzcD6XTdr-8ZirB3nwwei-ioFY",
+          "shortIds": [
+            "440e51d6",
+            "b364bed0",
+            "71f53d94"
+          ],
+          "fingerprint": "chrome",
+          "spiderX": "/"
+        }
+      },
+      "nodeId": "node-de-fra-02",
+      "sniffing": true,
+      "enabled": true,
+      "upBytes": 54660918879,
+      "downBytes": 349414147717,
+      "createdAt": 1795858447812
+    },
+    {
+      "id": "ib-vless-ws-2053",
+      "tag": "vless-ws-2053",
+      "remark": "VLESS-WS-CDN",
+      "protocol": "vless",
+      "port": 2053,
+      "listen": "0.0.0.0",
+      "address": "cdn.raya-edge.example",
+      "network": "ws",
+      "security": "tls",
+      "streamSettings": {
+        "wsPath": "/rayaws",
+        "wsHost": "cdn.raya-edge.example",
+        "tls": {
+          "serverName": "cdn.raya-edge.example",
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ],
+          "certFile": "/etc/ssl/raya/fullchain.pem",
+          "keyFile": "/etc/ssl/raya/privkey.pem",
+          "fingerprint": "chrome"
+        }
+      },
+      "nodeId": "node-local-01",
+      "sniffing": true,
+      "enabled": true,
+      "upBytes": 25105888352,
+      "downBytes": 164418246555,
+      "createdAt": 1796463247812
+    },
+    {
+      "id": "ib-trojan-grpc-8443",
+      "tag": "trojan-grpc-8443",
+      "remark": "Trojan-gRPC-NL",
+      "protocol": "trojan",
+      "port": 8443,
+      "listen": "0.0.0.0",
+      "address": "ams02.raya-edge.example",
+      "network": "grpc",
+      "security": "tls",
+      "streamSettings": {
+        "grpcServiceName": "raya-grpc-svc",
+        "tls": {
+          "serverName": "ams02.raya-edge.example",
+          "alpn": [
+            "h2"
+          ],
+          "certFile": "/etc/ssl/raya/ams-fullchain.pem",
+          "keyFile": "/etc/ssl/raya/ams-privkey.pem",
+          "fingerprint": "firefox"
+        }
+      },
+      "nodeId": "node-nl-ams-03",
+      "sniffing": true,
+      "enabled": true,
+      "upBytes": 13654560358,
+      "downBytes": 92386442398,
+      "createdAt": 1797154447812
+    }
+  ],
+  "clients": [
+    {
+      "id": "cli-01",
+      "inboundId": "ib-vless-reality-443",
+      "email": "ali.rezaei",
+      "uuid": "adcb349f-5fa0-4d57-bea7-2d51f52ceb78",
+      "password": "LVUtfghRLO7Yyg",
+      "subId": "sub_ali_9VevbhT0",
+      "flow": "xtls-rprx-vision",
+      "totalGB": 100,
+      "upBytes": 10126159799,
+      "downBytes": 45087705668,
+      "expiryTime": 1799919247812,
+      "limitIp": 3,
+      "resetDays": 30,
+      "enabled": true,
+      "note": "اشتراک تیم فنی",
+      "createdBy": "system",
+      "createdAt": 1796981647812,
+      "lastActiveAt": 1798020009960
+    },
+    {
+      "id": "cli-02",
+      "inboundId": "ib-vless-reality-443",
+      "email": "sara.mohammadi",
+      "uuid": "02e8a43e-3bb8-4a5e-b212-a9f6bb291d28",
+      "password": "5JzRpMfSdk6xeQ",
+      "subId": "sub_sara_u52eip1i",
+      "flow": "xtls-rprx-vision",
+      "totalGB": 50,
+      "upBytes": 8564407977,
+      "downBytes": 45125165735,
+      "expiryTime": 1798450447812,
+      "limitIp": 2,
+      "resetDays": 30,
+      "enabled": false,
+      "note": "هشدار مصرف بیش از ۸۰٪",
+      "createdBy": "system",
+      "createdAt": 1795858447812,
+      "lastActiveAt": 1798019731192,
+      "alert80Sent": true,
+      "disabledReason": "quota",
+      "alert100Sent": true
+    },
+    {
+      "id": "cli-03",
+      "inboundId": "ib-vless-ws-2053",
+      "email": "mohammad.karimi",
+      "uuid": "a2c63ac3-422f-4829-8749-d03853dc0b36",
+      "password": "dNbIaPo0YWPocw",
+      "subId": "sub_mk__JOB6gUS",
+      "flow": "",
+      "totalGB": 80,
+      "upBytes": 7174399892,
+      "downBytes": 39112575694,
+      "expiryTime": 1799573647812,
+      "limitIp": 4,
+      "resetDays": 0,
+      "enabled": true,
+      "createdBy": "system",
+      "createdAt": 1797154447812,
+      "lastActiveAt": 1798020009960
+    },
+    {
+      "id": "cli-04",
+      "inboundId": "ib-vless-reality-443",
+      "email": "neda.hosseini",
+      "uuid": "55c919a5-346f-4815-bc5a-cea740cc0c55",
+      "password": "UEa7bVsM9FcAZw",
+      "subId": "sub_neda_8ws1Q4n_",
+      "flow": "xtls-rprx-vision",
+      "totalGB": 30,
+      "upBytes": 4402341478,
+      "downBytes": 28132035789,
+      "expiryTime": 1798796047812,
+      "limitIp": 1,
+      "resetDays": 30,
+      "enabled": false,
+      "disabledReason": "quota",
+      "note": "قطع خودکار پس از اتمام حجم",
+      "createdBy": "system",
+      "createdAt": 1796290447812,
+      "lastActiveAt": 1797845647812,
+      "alert80Sent": true,
+      "alert100Sent": true
+    },
+    {
+      "id": "cli-05",
+      "inboundId": "ib-trojan-grpc-8443",
+      "email": "amir.tavasoli",
+      "uuid": "26753342-21a0-4c6e-bcfe-cc6c52efc759",
+      "password": "yFwgT9O06tLz34_K",
+      "subId": "sub_amir_wzynYQeH",
+      "flow": "",
+      "totalGB": 150,
+      "upBytes": 14084057087,
+      "downBytes": 71663225195,
+      "expiryTime": 1801906447812,
+      "limitIp": 5,
+      "resetDays": 30,
+      "enabled": true,
+      "note": "پلن سازمانی",
+      "createdBy": "system",
+      "createdAt": 1796808847812,
+      "lastActiveAt": 1798020009960
+    },
+    {
+      "id": "cli-06",
+      "inboundId": "ib-vless-ws-2053",
+      "email": "farhad.shokri",
+      "uuid": "c47d6e22-638d-49a3-a07a-06b81c6cd580",
+      "password": "i4M6fGzihFXyzw",
+      "subId": "sub_fsh_jN529FV3",
+      "flow": "",
+      "totalGB": 40,
+      "upBytes": 3328599654,
+      "downBytes": 15247133901,
+      "expiryTime": 1797932047812,
+      "limitIp": 2,
+      "resetDays": 0,
+      "enabled": false,
+      "disabledReason": "expired",
+      "note": "پایان تاریخ انقضا",
+      "createdBy": "system",
+      "createdAt": 1795340047812,
+      "lastActiveAt": 1797932047812,
+      "alertExpirySent": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node-local-01",
+      "name": "سرور مرکزی (تهران / لبه)",
+      "location": "Local Primary",
+      "address": "127.0.0.1",
+      "apiPort": 62789,
+      "protocol": "grpc",
+      "wireguardTunnel": false,
+      "tlsPinned": true,
+      "certFingerprint": "E2:F3:61:2B:8C:9C:D5:A2:11:E7:67:D9:71:56:AB:79",
+      "coreType": "xray",
+      "coreVersion": "25.1.30",
+      "status": "online",
+      "cpuPct": 25,
+      "ramPct": 30,
+      "diskPct": 33,
+      "uptimeSec": 1578780,
+      "rxRateBps": 100674149,
+      "txRateBps": 162463843,
+      "latencyMs": 3,
+      "pendingEvents": 0,
+      "lastSyncAt": 1798020009960,
+      "enabled": true
+    },
+    {
+      "id": "node-de-fra-02",
+      "name": "نود فرانکفورت (EU-FRA-01)",
+      "location": "Frankfurt, DE",
+      "address": "fra01.raya-edge.example",
+      "apiPort": 62050,
+      "protocol": "grpc",
+      "wireguardTunnel": true,
+      "tlsPinned": true,
+      "certFingerprint": "B7:3C:4A:50:7E:0A:A3:35:D9:C8:80:C6:19:9A:DE:7E",
+      "coreType": "xray",
+      "coreVersion": "25.1.30",
+      "status": "online",
+      "cpuPct": 69,
+      "ramPct": 53,
+      "diskPct": 48,
+      "uptimeSec": 2805960,
+      "rxRateBps": 130358792,
+      "txRateBps": 171763567,
+      "latencyMs": 64,
+      "pendingEvents": 0,
+      "lastSyncAt": 1798020009960,
+      "enabled": true
+    },
+    {
+      "id": "node-nl-ams-03",
+      "name": "نود آمستردام (EU-AMS-02)",
+      "location": "Amsterdam, NL",
+      "address": "ams02.raya-edge.example",
+      "apiPort": 62050,
+      "protocol": "rest",
+      "wireguardTunnel": true,
+      "tlsPinned": true,
+      "certFingerprint": "75:01:42:E0:C2:0D:5B:93:32:FA:60:F8:8B:3A:74:EA",
+      "coreType": "sing-box",
+      "coreVersion": "1.11.4",
+      "status": "degraded",
+      "cpuPct": 53,
+      "ramPct": 71,
+      "diskPct": 52,
+      "uptimeSec": 620760,
+      "rxRateBps": 126332535,
+      "txRateBps": 102151710,
+      "latencyMs": 148,
+      "pendingEvents": 3,
+      "lastSyncAt": 1798020009960,
+      "enabled": true
+    }
+  ],
+  "trafficSeries": [
+    {
+      "timestamp": 1797964447812,
+      "label": "18:00",
+      "upBytes": 1116154626,
+      "downBytes": 5073430118,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797968047812,
+      "label": "19:00",
+      "upBytes": 1326702552,
+      "downBytes": 6030466147,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797971647812,
+      "label": "20:00",
+      "upBytes": 1519225141,
+      "downBytes": 6905568823,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797975247812,
+      "label": "21:00",
+      "upBytes": 1359912478,
+      "downBytes": 6181420355,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797978847812,
+      "label": "22:00",
+      "upBytes": 1477353190,
+      "downBytes": 6715241772,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797982447812,
+      "label": "23:00",
+      "upBytes": 1550719700,
+      "downBytes": 7048725911,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797986047812,
+      "label": "00:00",
+      "upBytes": 1266805264,
+      "downBytes": 5758205744,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797989647812,
+      "label": "01:00",
+      "upBytes": 1275743285,
+      "downBytes": 5798833113,
+      "activeUsers": 6
+    },
+    {
+      "timestamp": 1797993247812,
+      "label": "02:00",
+      "upBytes": 1275467289,
+      "downBytes": 5797578586,
+      "activeUsers": 5
+    },
+    {
+      "timestamp": 1797996847812,
+      "label": "03:00",
+      "upBytes": 965503988,
+      "downBytes": 4388654493,
+      "activeUsers": 5
+    },
+    {
+      "timestamp": 1798000447812,
+      "label": "04:00",
+      "upBytes": 1000490873,
+      "downBytes": 4547685788,
+      "activeUsers": 5
+    },
+    {
+      "timestamp": 1798004047812,
+      "label": "05:00",
+      "upBytes": 1073857384,
+      "downBytes": 4881169927,
+      "activeUsers": 5
+    },
+    {
+      "timestamp": 1798007647812,
+      "label": "06:00",
+      "upBytes": 872396774,
+      "downBytes": 3965439881,
+      "activeUsers": 5
+    },
+    {
+      "timestamp": 1798011247812,
+      "label": "07:00",
+      "upBytes": 1031985433,
+      "downBytes": 4690842876,
+      "activeUsers": 5
+    },
+    {
+      "timestamp": 1798014847812,
+      "label": "08:00",
+      "upBytes": 1224508022,
+      "downBytes": 5565945553,
+      "activeUsers": 5
+    },
+    {
+      "timestamp": 1798018447812,
+      "label": "09:00",
+      "upBytes": 2130798543,
+      "downBytes": 11319238059,
+      "activeUsers": 4
+    },
+    {
+      "timestamp": 1798018755484,
+      "label": "09:39",
+      "upBytes": 1032316835,
+      "downBytes": 6247695732,
+      "activeUsers": 4
+    },
+    {
+      "timestamp": 1798019055500,
+      "label": "09:44",
+      "upBytes": 1050121627,
+      "downBytes": 5793243384,
+      "activeUsers": 4
+    },
+    {
+      "timestamp": 1798019355514,
+      "label": "09:49",
+      "upBytes": 1089127720,
+      "downBytes": 5679816470,
+      "activeUsers": 4
+    },
+    {
+      "timestamp": 1798019656186,
+      "label": "09:54",
+      "upBytes": 914641680,
+      "downBytes": 5212961308,
+      "activeUsers": 3
+    },
+    {
+      "timestamp": 1798019963453,
+      "label": "09:59",
+      "upBytes": 166312060,
+      "downBytes": 1084197441,
+      "activeUsers": 3
+    }
+  ],
+  "logs": [
+    {
+      "id": "log-1798019731193-pbjl",
+      "timestamp": 1798019731193,
+      "actor": "core-watcher",
+      "action": "قطع خودکار (اتمام حجم)",
+      "target": "sara.mohammadi",
+      "detail": "مصرف کاربر به 50 گیگابایت رسید و دسترسی قطع شد.",
+      "level": "warning",
+      "source": "core"
+    },
+    {
+      "id": "log-1798019456929-w13j",
+      "timestamp": 1798019456929,
+      "actor": "admin",
+      "action": "ریلود بدون قطعی هسته",
+      "target": "xray (rev #16)",
+      "detail": "تنظیمات اعتبارسنجی و با موفقیت روی هسته و نودها همگام‌سازی شد.",
+      "level": "info",
+      "source": "core"
+    },
+    {
+      "id": "log-1798019313551-m325",
+      "timestamp": 1798019313551,
+      "actor": "admin",
+      "action": "ریلود بدون قطعی هسته",
+      "target": "xray (rev #15)",
+      "detail": "تنظیمات اعتبارسنجی و با موفقیت روی هسته و نودها همگام‌سازی شد.",
+      "level": "info",
+      "source": "core"
+    },
+    {
+      "id": "log-1798019304105-84ly",
+      "timestamp": 1798019304105,
+      "actor": "admin",
+      "action": "ویرایش ورودی",
+      "target": "VLESS-Reality-DE",
+      "detail": "وضعیت: فعال.",
+      "level": "info",
+      "source": "panel"
+    },
+    {
+      "id": "log-1798019302995-vpzf",
+      "timestamp": 1798019302995,
+      "actor": "admin",
+      "action": "ویرایش ورودی",
+      "target": "VLESS-Reality-DE",
+      "detail": "وضعیت: غیرفعال.",
+      "level": "info",
+      "source": "panel"
+    },
+    {
+      "id": "log-1798019252549-vlwz",
+      "timestamp": 1798019252549,
+      "actor": "admin",
+      "action": "راه‌اندازی اولیه پنل",
+      "target": "admin",
+      "detail": "حساب مدیر کل ایجاد و قفل راه‌اندازی بسته شد.",
+      "level": "info",
+      "source": "panel"
+    },
+    {
+      "id": "log-01",
+      "timestamp": 1798018267812,
+      "actor": "core-watcher",
+      "action": "اعمال محدودیت حجم",
+      "target": "neda.hosseini",
+      "detail": "مصرف به ۳۰.۳ از ۳۰ گیگابایت رسید؛ دسترسی به‌صورت خودکار قطع شد.",
+      "level": "warning",
+      "source": "core"
+    },
+    {
+      "id": "log-02",
+      "timestamp": 1798017907812,
+      "actor": "node-agent",
+      "action": "تأخیر همگام‌سازی نود",
+      "target": "نود آمستردام (EU-AMS-02)",
+      "detail": "۳ رویداد مصرف در صف انتظار است؛ ارتباط از طریق WireGuard برقرار می‌شود.",
+      "level": "warning",
+      "source": "node"
+    },
+    {
+      "id": "log-03",
+      "timestamp": 1798016767812,
+      "actor": "system",
+      "action": "اعتبارسنجی و ریلود هسته",
+      "target": "Xray-core (rev #14)",
+      "detail": "کانفیگ بدون خطا اعتبارسنجی و با کمترین قطعی اعمال شد.",
+      "level": "info",
+      "source": "core"
+    },
+    {
+      "id": "log-04",
+      "timestamp": 1798014547812,
+      "actor": "scheduler",
+      "action": "هشدار مصرف ۸۰٪",
+      "target": "sara.mohammadi",
+      "detail": "مصرف کاربر به ۸۶.۶٪ رسید؛ آماده ارسال اعلان تلگرام.",
+      "level": "info",
+      "source": "panel"
+    },
+    {
+      "id": "log-05",
+      "timestamp": 1798010047812,
+      "actor": "core-watcher",
+      "action": "پایان اعتبار زمانی",
+      "target": "farhad.shokri",
+      "detail": "تاریخ انقضای کاربر گذشته است؛ حساب غیرفعال شد.",
+      "level": "error",
+      "source": "core"
+    }
+  ],
+  "settings": {
+    "coreType": "xray",
+    "coreConfigRevision": 16,
+    "lastReloadAt": 1798019456929,
+    "subscriptionDomain": "sub.raya-edge.example",
+    "subscriptionTitle": "اشتراک رایا پنل",
+    "profileUpdateInterval": 12,
+    "sslDomain": "panel.raya-edge.example",
+    "sslProvider": "caddy",
+    "sslAutoRenew": true,
+    "sslStatus": "active",
+    "sslExpiresAt": 1803893647812,
+    "telegramEnabled": false,
+    "telegramChatId": "",
+    "telegramBotTokenSet": false,
+    "alertAt80": true,
+    "alertAt100": true,
+    "alertExpiryDays": 3,
+    "backupEnabled": true,
+    "backupIntervalHours": 24,
+    "backupTarget": "local",
+    "lastBackupAt": 1797996847812,
+    "panelPort": 2053,
+    "ipAllowlist": [],
+    "rateLimitPerMin": 30,
+    "labTrafficSimulation": true,
+    "xrayApiPort": 62789,
+    "syncIntervalSec": 15
+  },
+  "backups": []
+}
