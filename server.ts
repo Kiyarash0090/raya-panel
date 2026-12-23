@@ -8,7 +8,7 @@ import {
   buildClientShareUri,
   buildCoreConfig,
   validateCoreConfig,
-} from './server/compiler';
+} from './server/compiler.ts';
 import {
   encryptJsonPayload,
   generateCertFingerprint,
@@ -24,7 +24,7 @@ import {
   verifyPassword,
   verifySessionToken,
   verifyTotp,
-} from './server/crypto';
+} from './server/crypto.ts';
 import {
   appendLog,
   BACKUPS_DIR,
@@ -34,7 +34,7 @@ import {
   toPublicAdmin,
   type PanelDatabase,
   type StoredAdmin,
-} from './server/store';
+} from './server/store.ts';
 import type {
   AdminRole,
   BackupEntry,
@@ -47,7 +47,7 @@ import type {
   ProtocolType,
   PublicSubSummary,
   SecurityType,
-} from './src/types';
+} from './src/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

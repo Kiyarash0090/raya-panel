@@ -12,13 +12,13 @@ import type {
   NodeAgent,
   PanelSettings,
   TrafficPoint,
-} from '../src/types';
+} from '../src/types.ts';
 import {
   generateCertFingerprint,
   generateRealityKeyPair,
   generateToken,
   generateUuid,
-} from './crypto';
+} from './crypto.ts';
 
 export interface StoredAdmin {
   id: string;

@@ -4,7 +4,7 @@ import type {
   InboundClient,
   PanelSettings,
   ValidationIssue,
-} from '../src/types';
+} from '../src/types.ts';
 
 export function buildXrayConfig(
   inbounds: Inbound[],
