@@ -486,6 +486,7 @@ export function InboundsView({
                       </label>
                       <input
                         type="text"
+                        required
                         dir="ltr"
                         value={realityDest}
                         onChange={(e) => setRealityDest(e.target.value)}
@@ -498,6 +499,7 @@ export function InboundsView({
                       </label>
                       <input
                         type="text"
+                        required
                         dir="ltr"
                         value={realitySni}
                         onChange={(e) => setRealitySni(e.target.value)}

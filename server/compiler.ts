@@ -414,8 +414,16 @@ export function validateCoreConfig(
   return issues;
 }
 
+export function normalizeHost(raw: string): string {
+  return (raw || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/.*$/, '')
+    .replace(/:\d+$/, '');
+}
+
 export function buildClientShareUri(inbound: Inbound, client: InboundClient): string {
-  const host = inbound.address || '';
+  const host = normalizeHost(inbound.address);
   const remark = encodeURIComponent(`${inbound.remark}-${client.email}`);
 
   if (inbound.protocol === 'vless') {
@@ -501,28 +509,29 @@ export function buildClashYaml(inbounds: Inbound[], client: InboundClient, subTi
   const names: string[] = [];
   for (const ib of inbounds) {
     const name = `${ib.remark}-${client.email}`;
+    const host = normalizeHost(ib.address);
     names.push(name);
     if (ib.protocol === 'vless') {
       const tlsBlock =
         ib.security === 'reality' && ib.streamSettings.reality
           ? `    tls: true\n    servername: ${ib.streamSettings.reality.serverNames[0]}\n    client-fingerprint: ${ib.streamSettings.reality.fingerprint}\n    reality-opts:\n      public-key: ${ib.streamSettings.reality.publicKey}\n      short-id: ${ib.streamSettings.reality.shortIds[0] || ''}`
           : ib.security === 'tls'
-          ? `    tls: true\n    servername: ${ib.streamSettings.tls?.serverName || ib.address}`
+          ? `    tls: true\n    servername: ${ib.streamSettings.tls?.serverName || host}`
           : `    tls: false`;
       proxies.push(
-        `  - name: "${name}"\n    type: vless\n    server: ${ib.address}\n    port: ${ib.port}\n    uuid: ${client.uuid}\n    network: ${ib.network}\n${client.flow ? `    flow: ${client.flow}\n` : ''}${tlsBlock}`
+        `  - name: "${name}"\n    type: vless\n    server: ${host}\n    port: ${ib.port}\n    uuid: ${client.uuid}\n    network: ${ib.network}\n${client.flow ? `    flow: ${client.flow}\n` : ''}${tlsBlock}`
       );
     } else if (ib.protocol === 'trojan') {
       proxies.push(
-        `  - name: "${name}"\n    type: trojan\n    server: ${ib.address}\n    port: ${ib.port}\n    password: "${client.password}"\n    sni: ${ib.streamSettings.tls?.serverName || ib.address}\n    network: ${ib.network}`
+        `  - name: "${name}"\n    type: trojan\n    server: ${host}\n    port: ${ib.port}\n    password: "${client.password}"\n    sni: ${ib.streamSettings.tls?.serverName || host}\n    network: ${ib.network}`
       );
     } else if (ib.protocol === 'vmess') {
       proxies.push(
-        `  - name: "${name}"\n    type: vmess\n    server: ${ib.address}\n    port: ${ib.port}\n    uuid: ${client.uuid}\n    alterId: 0\n    cipher: auto\n    tls: ${ib.security === 'tls'}\n    network: ${ib.network}`
+        `  - name: "${name}"\n    type: vmess\n    server: ${host}\n    port: ${ib.port}\n    uuid: ${client.uuid}\n    alterId: 0\n    cipher: auto\n    tls: ${ib.security === 'tls'}\n    network: ${ib.network}`
       );
     } else {
       proxies.push(
-        `  - name: "${name}"\n    type: ss\n    server: ${ib.address}\n    port: ${ib.port}\n    cipher: ${ib.streamSettings.ssMethod || ''}\n    password: "${client.password}"`
+        `  - name: "${name}"\n    type: ss\n    server: ${host}\n    port: ${ib.port}\n    cipher: ${ib.streamSettings.ssMethod || ''}\n    password: "${client.password}"`
       );
     }
   }

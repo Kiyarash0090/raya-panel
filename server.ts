@@ -7,6 +7,7 @@ import {
   buildClashYaml,
   buildClientShareUri,
   buildCoreConfig,
+  normalizeHost,
   validateCoreConfig,
 } from './server/compiler.ts';
 import {
@@ -606,7 +607,7 @@ async function startServer() {
     const network = String(body.network || 'tcp') as NetworkType;
     const security = String(body.security || 'reality') as SecurityType;
     const port = Number(body.port);
-    const address = String(body.address || '').trim();
+    const address = normalizeHost(String(body.address || ''));
     const listen = String(body.listen || '0.0.0.0').trim();
     const nodeId = String(body.nodeId || '').trim();
 
@@ -717,7 +718,7 @@ async function startServer() {
     const body = req.body || {};
     if (typeof body.enabled === 'boolean') inbound.enabled = body.enabled;
     if (isSafeString(body.remark, 64)) inbound.remark = body.remark.trim();
-    if (isSafeString(body.address, 128)) inbound.address = body.address.trim();
+    if (isSafeString(body.address, 128)) inbound.address = normalizeHost(body.address);
     if (typeof body.sniffing === 'boolean') inbound.sniffing = body.sniffing;
     if (body.resetTraffic) {
       inbound.upBytes = 0;
