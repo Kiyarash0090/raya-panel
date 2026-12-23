@@ -40,9 +40,21 @@ export interface PanelDatabase {
   backups: BackupEntry[];
 }
 
-export const DATA_DIR = path.resolve(process.cwd(), 'data');
+export const DATA_DIR = path.resolve(
+  (process.env.RAILWAY_VOLUME_MOUNT_PATH || process.env.DATA_DIR || '').trim() ||
+    path.resolve(process.cwd(), 'data')
+);
 export const BACKUPS_DIR = path.resolve(DATA_DIR, 'backups');
 const DB_PATH = path.resolve(DATA_DIR, 'panel-db.json');
+
+export function getDetectedDomain(): string {
+  const raw =
+    process.env.RAILWAY_PUBLIC_DOMAIN ||
+    process.env.PUBLIC_DOMAIN ||
+    process.env.APP_URL ||
+    '';
+  return raw.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+}
 
 const GB = 1024 * 1024 * 1024;
 const MB = 1024 * 1024;
@@ -53,17 +65,18 @@ function ensureDirs() {
 }
 
 export function createEmptySettings(): PanelSettings {
+  const detectedDomain = getDetectedDomain();
   return {
     coreType: 'xray',
     coreConfigRevision: 0,
     lastReloadAt: 0,
-    subscriptionDomain: '',
+    subscriptionDomain: detectedDomain,
     subscriptionTitle: '',
     profileUpdateInterval: 0,
-    sslDomain: '',
+    sslDomain: detectedDomain,
     sslProvider: 'caddy',
     sslAutoRenew: false,
-    sslStatus: 'unconfigured',
+    sslStatus: detectedDomain ? 'active' : 'unconfigured',
     sslExpiresAt: 0,
     telegramEnabled: false,
     telegramChatId: '',
@@ -75,7 +88,7 @@ export function createEmptySettings(): PanelSettings {
     backupIntervalHours: 0,
     backupTarget: 'local',
     lastBackupAt: 0,
-    panelPort: 0,
+    panelPort: Number(process.env.PORT || 3000),
     ipAllowlist: [],
     rateLimitPerMin: 0,
     labTrafficSimulation: false,
@@ -102,11 +115,20 @@ let cachedDb: PanelDatabase | null = null;
 
 export function loadDb(): PanelDatabase {
   if (cachedDb) return cachedDb;
+  const detectedDomain = getDetectedDomain();
   if (fs.existsSync(DB_PATH)) {
     try {
       const raw = fs.readFileSync(DB_PATH, 'utf8');
       const parsed = JSON.parse(raw) as PanelDatabase;
       parsed.settings.telegramBotTokenSet = Boolean(process.env.TELEGRAM_BOT_TOKEN);
+      if (detectedDomain) {
+        if (!parsed.settings.subscriptionDomain) parsed.settings.subscriptionDomain = detectedDomain;
+        if (!parsed.settings.sslDomain) {
+          parsed.settings.sslDomain = detectedDomain;
+          parsed.settings.sslStatus = 'active';
+        }
+      }
+      parsed.settings.panelPort = Number(process.env.PORT || parsed.settings.panelPort || 3000);
       cachedDb = parsed;
       return cachedDb;
     } catch {

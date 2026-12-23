@@ -29,6 +29,8 @@ import {
   appendLog,
   BACKUPS_DIR,
   collectTrafficTick,
+  DATA_DIR,
+  getDetectedDomain,
   loadDb,
   saveDb,
   toPublicAdmin,
@@ -89,6 +91,10 @@ function getClientIp(req: Request): string {
 }
 
 function safeBaseUrl(req: Request, db: PanelDatabase): string {
+  const detected = getDetectedDomain();
+  if (detected) {
+    return `https://${detected}`;
+  }
   const host = (req.headers['x-forwarded-host'] as string) || req.headers.host || db.settings.subscriptionDomain;
   const proto = (req.headers['x-forwarded-proto'] as string) || req.protocol || 'https';
   return `${proto}://${host}`;
@@ -268,6 +274,17 @@ async function startServer() {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
+  });
+
+  // Healthcheck endpoint for Railway / Docker
+  app.get('/api/health', (_req, res) => {
+    const detected = getDetectedDomain();
+    res.json({
+      ok: true,
+      port: PORT,
+      domainConfigured: Boolean(detected),
+      volumeConfigured: Boolean(process.env.RAILWAY_VOLUME_MOUNT_PATH || process.env.DATA_DIR),
+    });
   });
 
   // Periodic traffic & quota enforcement watcher (only advances when labTrafficSimulation is on)
@@ -1329,7 +1346,12 @@ async function startServer() {
   void (null as unknown as PanelDatabase);
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Raya Panel control plane listening on http://0.0.0.0:${PORT}`);
+    const detected = getDetectedDomain();
+    console.log(
+      `Raya Panel listening on http://0.0.0.0:${PORT}` +
+        (detected ? ` | domain: https://${detected}` : '') +
+        ` | data: ${DATA_DIR}`
+    );
   });
 }
 
